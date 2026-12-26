@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anderssons Smide designförslag</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:dark;--ink:#fff;--bg:#0b0c0e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y mandatory;background:#0b0c0e}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}button,select,textarea{font:inherit}a{color:inherit;text-underline-offset:4px}
+#ti,#gl,#ui{position:fixed;inset:0}#ti{z-index:1;pointer-events:none;overflow:hidden}#gl{z-index:2;pointer-events:none;width:100%;height:100%}#ui{z-index:4;pointer-events:none}
+#ti>*{position:absolute;left:0;right:0;top:112px;text-align:center;font-weight:900;font-stretch:125%;line-height:.86;letter-spacing:-.045em;white-space:nowrap;will-change:transform;font-size:12vw}
+#ti span{display:inline-block}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main{position:relative;z-index:3}section{height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;touch-action:pan-y}
+#pad{position:absolute;inset:22% 5% 27%;touch-action:none;cursor:crosshair}
+.b{position:absolute;left:max(20px,4vw);right:max(20px,4vw);bottom:max(26px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;padding-right:64px}
+.b p{font-size:clamp(18px,1.6vw,23px);line-height:1.25;font-weight:600;max-width:27ch;text-wrap:balance}.go{display:flex;flex-wrap:wrap;gap:10px}
+.bt{display:inline-flex;align-items:center;min-height:50px;padding:8px 22px;border-radius:99px;border:2px solid currentColor;background:none;color:inherit;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+.bt.f{background:var(--ink);border-color:var(--ink);color:var(--bg)}.bt:active{transform:scale(.96)}
+:focus-visible{outline:3px solid #ffb000;outline-offset:3px}
+#ui>*{pointer-events:auto}.nt{position:absolute;top:0;left:0;right:0;text-align:center;font-size:13px;line-height:1.3;padding:7px 16px;background:#000;color:#fff}
+.bar{position:absolute;top:34px;left:max(20px,4vw);right:max(20px,4vw);display:flex;justify-content:space-between;align-items:center;min-height:60px}.bar a{font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}.bar .bt{min-height:44px;padding:4px 18px}
+.nx{position:absolute;right:max(16px,4vw);bottom:max(26px,env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer;display:grid;place-items:center;transition:transform .4s}.nx svg{width:22px}.nx.up{transform:rotate(180deg)}
+.sl{display:grid;gap:4px;width:min(440px,100%)}.sl label{display:grid;grid-template-columns:62px 1fr 66px;align-items:center;gap:10px;font-weight:700}.sl input{height:40px;margin:0;width:100%;accent-color:#fff;cursor:pointer}.sl output{text-align:right;font-variant-numeric:tabular-nums}
+.tel{font-size:clamp(34px,5vw,70px);font-weight:900;font-stretch:115%;letter-spacing:-.04em;line-height:1;text-decoration:none;white-space:nowrap;display:block;margin-bottom:10px}
+dialog{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:88vh;background:#fff;color:#0b0c0e;color-scheme:light;overflow:auto;border-radius:26px 26px 0 0}dialog::backdrop{background:#000a}
+dialog[open]{animation:up .35s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(60%)}}
+dialog>div{max-width:1120px;margin:auto;padding:28px max(22px,4vw) 48px}dialog h2{font-size:clamp(34px,6vw,68px);font-weight:900;font-stretch:118%;letter-spacing:-.04em;line-height:.95;margin:0 60px 28px 0;text-wrap:balance}
+.x{position:sticky;float:right;top:18px;width:46px;height:46px;border-radius:50%;border:0;background:#0b0c0e;color:#fff;font-size:22px;cursor:pointer;z-index:2}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:28px 36px}.g h3{font-size:24px;font-weight:850;line-height:1.1;letter-spacing:-.02em;margin-bottom:6px}.g b{display:block;font-size:clamp(56px,7vw,88px);line-height:.9;font-weight:900;font-stretch:120%;letter-spacing:-.06em;color:#d3301a;margin-bottom:10px}.g .q{font-size:27px;font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:8px}
+#me li button{all:unset;cursor:pointer;font-size:clamp(34px,7vw,64px);font-weight:900;font-stretch:118%;letter-spacing:-.04em;line-height:1.18;display:block}#me li button:hover{color:#d3301a}#me li button:focus-visible{outline:3px solid #d3301a}
+dialog .bt.f{background:#d3301a;border-color:#d3301a;color:#fff}.fm label{display:block;font-weight:700;margin:0 0 6px}.fm select,.fm textarea{width:100%;font-size:17px;padding:13px 16px;border:2px solid #0b0c0e;border-radius:14px;background:#fff;color:#0b0c0e;margin-bottom:18px}.fm textarea{min-height:130px}
+@media(min-width:900px){.b{padding-right:96px}.b p{font-size:23px}}
+@media(max-width:600px){.b .go{width:100%}#gs .b{gap:10px}}
+.no #pad{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#ti h2:nth-child(3){color:#e8330f}@media(max-width:600px){.b .bt{font-size:15px;padding:6px 15px;min-height:48px}.b{padding-right:60px}.b .go{gap:8px;flex-wrap:nowrap}}@media(min-width:900px){.sl{width:330px}}
+#ti h1{transition:opacity .7s}.bar a{white-space:nowrap}.bar .go{flex-wrap:nowrap;gap:6px}@media(max-width:600px){.bar a{font-size:18px}#lj{font-size:14px}}#lj{border-color:transparent;padding-inline:8px;transition:opacity .3s}#ui.off #lj{opacity:0;visibility:hidden}</style></head><body>
+<div id="ti"><h1><span>Smide sedan<i class="sr"> 1950</i></span></h1><h2><span>Stål</span></h2><h2><span>Räcken</span></h2><h2><span>Glas</span></h2><h2><span>Välkommen</span></h2></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<main>
+<section id="s0"><div id="pad" role="img" aria-label="Stålplåt där 1950 svetsas fram. Dra med fingret eller musen för att svetsa själv."></div><div class="b"><p>Dra över plåten och svetsa själv.</p><div class="go"><button class="bt f" id="ny">Ren plåt</button><button class="bt" data-d="fa">Tre generationer</button></div></div></section>
+<section id="s1"><div class="b"><p>Bärande konstruktioner, från verkstad till montage.</p><div class="go"><button class="bt f" data-of="2">Begär offert</button><button class="bt" data-d="ce">Certifieringar</button></div></div></section>
+<section id="s2"><div class="b"><p>För trappan, balkongen och altanen. Snurra gärna.</p><div class="go"><button class="bt f" data-of="0">Begär offert</button><button class="bt" data-d="ku">Omdömen</button></div></div></section>
+<section id="s3"><div class="b" id="gs"><div class="sl"><label>Bredd<input type="range" id="w" min="1.6" max="5" step=".1" value="3.4"><output id="ow"></output></label><label>Höjd<input type="range" id="h" min="1.9" max="2.8" step=".1" value="2.4"><output id="oh"></output></label></div><div class="go"><button class="bt f" id="gq">Offert på måtten</button><button class="bt" id="op">Öppna</button></div></div></section>
+<section id="s4"><div class="b"><div><a class="tel" href="tel:+4687554436">08-755 44 36</a><p>Sågvägen 35 B, Åkersberga</p></div><div class="go"><button class="bt f" data-of="4">Begär offert</button><button class="bt" data-d="ko">Kontakter</button></div></div></section>
+</main>
+<div id="ui"><div class="nt">Designförslag. Inte företagets officiella webbplats.</div><div class="bar"><a href="#s0">Anderssons Smide</a><div class="go"><button class="bt" id="lj" aria-pressed="true">Ljud på</button><button class="bt" data-d="me">Meny</button></div></div>
+<button class="nx" id="nx" aria-label="Nästa scen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg></button></div>
+
+<dialog id="me" aria-label="Meny"><div><button class="x" aria-label="Stäng">✕</button><ul><li><button data-s="1">Stål</button></li><li><button data-s="2">Räcken</button></li><li><button data-s="3">Glas</button></li><li><button data-d="pr">Produkter</button></li><li><button data-d="fa">Familjen</button></li><li><button data-d="ce">Certifieringar</button></li><li><button data-d="sp">Specialsök</button></li><li><button data-s="4">Kontakt</button></li></ul></div></dialog>
+<dialog id="fa" aria-label="Tre generationer"><div><button class="x" aria-label="Stäng">✕</button><h2>Tre generationer</h2><div class="g"><div><b>1950</b><h3>Folke</h3><p>Verkmästaren från NK:s Metallverkstad startar eget hemma i villan i Danderyd.</p></div><div><b>1980</b><h3>Arne</h3><p>Sonen tar över, med samma noggrannhet.</p></div><div><b>2016</b><h3>Maria och Dan</h3><p>Tredje generationen driver företaget vidare i Åkersberga.</p></div></div></div></dialog>
+<dialog id="ce" aria-label="Certifieringar"><div><button class="x" aria-label="Stäng">✕</button><h2>Målet är noll fel</h2><div class="g"><div><h3>EN 1090</h3><p>Bärande stålkonstruktioner i EXC 1 och EXC 2.</p></div><div><h3>ISO 3834-3</h3><p>Kvalitetssäkrad svetsning.</p></div><div><h3>ISO 9606</h3><p>Svetsarprövning, och utbildning i Heta arbeten.</p></div><div><h3>ISO 5817</h3><p>Utbildning i visuell kontroll av svetsar.</p></div></div></div></dialog>
+<dialog id="ku" aria-label="Vad kunderna säger"><div><button class="x" aria-label="Stäng">✕</button><h2>Vad kunderna säger</h2><div class="g"><div><p class="q">”Deras arbete var ett rent hantverk”</p><p>Tyska Skolan</p></div><div><p class="q">”Alltid snabba leveranser och välutförda arbeten.”</p><p>Wistedts Marin</p></div><div><p class="q">”blev precis så bra som jag önskat”</p><p>Lillemor, om sitt trappräcke</p></div></div></div></dialog>
+<dialog id="pr" aria-label="Produkter"><div><button class="x" aria-label="Stäng">✕</button><h2>Eget smide</h2><div class="g"><div><h3>Anderssons Hällen</h3><p>Svenskproducerad stekhäll med hjul och gasolbrännare, 600 eller 1000 mm.</p></div><div><h3>Eldfat och wokpanna</h3><p>600 mm. Beställningsvara, precis som Hällen.</p></div><div><h3>Planteringslådor</h3><p>I cortén, med eller utan hjul.</p></div><div><h3>Inredning</h3><p>Hyllor, glasskåp, bordsunderreden och servettringar.</p></div><div><h3>Mindre jobb</h3><p>Privatpersoner får alltid ett pristak på mindre uppdrag.</p></div></div></div></dialog>
+<dialog id="sp" aria-label="Anderssons Specialsök"><div><button class="x" aria-label="Stäng">✕</button><h2>Anderssons Specialsök</h2><div class="g"><div><h3>Narkotikasök med hund</h3><p>För företag, skolor och gym, alltid under sekretess.</p></div><div><h3>Kontakta Maria</h3><p><a href="mailto:maria@anderssonssmide.se">maria@anderssonssmide.se</a></p></div></div></div></dialog>
+<dialog id="ko" aria-label="Tider och kontakter"><div><button class="x" aria-label="Stäng">✕</button><h2>Tider och kontakter</h2><div class="g"><div><h3>Företagsmottagning</h3><p>Mån–tors 7.30–15.30<br>Fre 7.30–14.30<br>Lunchstängt 11–12<br>Privatpersoner bokar tid.</p></div><div><h3>Caroline</h3><p>Kund- och ordermottagning<br><a href="mailto:order@anderssonssmide.se">order@anderssonssmide.se</a></p></div><div><h3>Maria A Henningsson</h3><p>VD och projektledare<br><a href="mailto:maria@anderssonssmide.se">maria@anderssonssmide.se</a></p></div><div><h3>Dan Andersson</h3><p>Vice VD och försäljning<br><a href="mailto:dan@anderssonssmide.se">dan@anderssonssmide.se</a></p></div><div><h3>Följ oss</h3><p><a href="https://www.facebook.com/anderssonssmide/">Facebook</a> och <a href="https://instagram.com/anderssonssmide">Instagram</a></p><p>Org.nr 556210-4769</p></div></div></div></dialog>
+<dialog id="of" aria-label="Begär offert"><div class="fm"><button class="x" aria-label="Stäng">✕</button><h2>Begär offert</h2><label for="am">Vad gäller det?</label><select id="am"><option>Räcke eller grind</option><option>Glasvägg eller industrifönster</option><option>Bärande stålkonstruktion</option><option>Reparation</option><option>Annat</option></select><label for="ms">Beskriv jobbet</label><textarea id="ms"></textarea><div class="go"><button class="bt f" id="cp">Kopiera förfrågan</button><a class="bt" id="ml" href="mailto:offert@anderssonssmide.se">Öppna i e-post</a></div><p id="st" role="status" style="margin-top:14px">Till offert@anderssonssmide.se. I förslaget skickas inget automatiskt.</p></div></dialog>
+
+<script>
+const $=i=>document.getElementById(i),S={w:3.4,h:2.4,m:'',a:0},RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const COL=[['#0b0c0e','#fff'],['#ea3a17','#fff'],['#dce6ec','#0b0c0e'],['#2340e8','#fff'],['#160b0d','#fff']];
+let cur=0;
+{const fit=()=>{for(const t of $('ti').children){t.style.fontSize='100px';const w=t.firstChild.offsetWidth;t.style.fontSize=Math.min(innerWidth*.93/w*100,innerHeight*(t.tagName=='H1'?.2:.4))+'px'}};fit();document.fonts.ready.then(fit);addEventListener('resize',fit);
+const to=i=>$('s'+i).scrollIntoView({behavior:RM?'auto':'smooth'});
+$('nx').onclick=()=>to(cur==4?0:cur+1);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target.tagName=='DIALOG')e.target.close();return}
+ const d=b.closest('dialog');if(b.className=='x')d.close();if(b.dataset.d){d?.close();$(b.dataset.d).showModal()}if(b.dataset.s){d.close();to(b.dataset.s)}if(b.dataset.of){$('am').selectedIndex=+b.dataset.of;mail();$('of').showModal()}});
+addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||/INPUT/.test(e.target.tagName))return;const k={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[e.key];if(k){e.preventDefault();to(Math.max(0,Math.min(4,cur+k)))}})}
+const mail=()=>{S.m=$('ms').value;S.a=$('am').selectedIndex;$('ml').href='mailto:offert@anderssonssmide.se?subject='+encodeURIComponent('Offertförfrågan: '+$('am').value)+'&body='+encodeURIComponent(S.m)};
+for(const k of['am','ms'])$(k).addEventListener('input',mail);
+const mt=v=>v.toFixed(1).replace('.',',')+' m',lab=()=>{$('ow').value=mt(S.w);$('oh').value=mt(S.h)};lab();
+$('gq').onclick=()=>{$('am').selectedIndex=1;const o=$('ms').value.split('\n').filter(l=>!l.startsWith('Glasvägg med dubbeldörrar, bredd')).join('\n').trim();$('ms').value=`Glasvägg med dubbeldörrar, bredd ${mt(S.w)}, höjd ${mt(S.h)}.\n`+o;mail();$('of').showModal()};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText('Till: offert@anderssonssmide.se\nÄmne: Offertförfrågan: '+$('am').value+'\n\n'+$('ms').value);$('st').textContent='Förfrågan är kopierad.'}catch{$('ms').select();$('st').textContent='Markera texten och kopiera själv.'}};
+let glass=()=>{};
+const boot=d=>{if(d?.w)Object.assign(S,d);$('w').value=S.w;$('h').value=S.h;$('ms').value=S.m;$('am').selectedIndex=S.a;mail();lab();glass()};
+for(const k of['w','h'])$(k).addEventListener('input',e=>{S[k]=+e.target.value;lab();glass()});
+// colours and titles follow the scroll, with or without WebGL
+const rgb=h=>{h=h.length<5?h.replace(/\w/g,'$&$&'):h;return[1,3,5].map(i=>parseInt(h.substr(i,2),16))};let pr=0;
+const page=()=>{pr=Math.max(0,Math.min(4,scrollY/($('s0').offsetHeight||1)));const i=Math.floor(pr),f=pr-i,a=rgb(COL[i][0]),b=rgb(COL[Math.min(4,i+1)][0]),e=Math.max(0,Math.min(1,(f-.25)*2));cur=Math.round(pr);
+ const c=`rgb(${a.map((v,k)=>Math.round(v+(b[k]-v)*e))})`,st=document.documentElement.style;st.setProperty('--bg',c);st.setProperty('--ink',COL[e>.5?Math.min(4,i+1):i][1]);
+ [...$('ti').children].forEach((t,k)=>{const q=k-pr;t.style.visibility=Math.abs(q)<1?'visible':'hidden';t.style.transform=`translateY(${q*innerHeight*1.05}px)`});$('nx').classList.toggle('up',cur==4);$('ui').classList.toggle('off',cur>0);$('nx').setAttribute('aria-label',cur==4?'Till början':'Nästa scen')};
+addEventListener('scroll',page,{passive:true});addEventListener('resize',page);page();
+</script>
+<script src="three.min.js"></script>
+<script>{
+let R;try{R=new THREE.WebGLRenderer({canvas:$('gl'),alpha:true,antialias:true,powerPreference:'high-performance'})}catch{document.body.classList.add('no')}
+if(R){
+const T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z),sc=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,80),PI=Math.PI,por=innerWidth/innerHeight<1;
+R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setPixelRatio(Math.min(devicePixelRatio,2));
+{const e=new T.Scene();e.background=new T.Color(.05,.055,.065);const p=(w,h,x,y,z,i)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(i,i,i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
+ p(7,1.6,0,7,2,9);p(1.2,8,-7,1,3,7);p(1.2,8,7,2,1,5);p(9,.6,0,-3,8,1.4);p(3,3,2,3,8,2);p(12,6,0,0,-9,.35);const g=new T.PMREMGenerator(R);sc.environment=g.fromScene(e,.03).texture}
+const sun=new T.DirectionalLight('#fff',2.1);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-5,right:5,top:6,bottom:-5,near:1,far:26});sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;sc.add(sun,sun.target);
+const GAP=15,st=[0,1,2,3,4].map(i=>{const g=new T.Group();g.position.y=-GAP*i;sc.add(g);return g}),piv=st.map(g=>{const p=new T.Group();g.add(p);return p});
+const L=c=>new T.Color(c).convertSRGBToLinear(),ADD={blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,transparent:true,depthWrite:false},std=(c,m,r,o)=>new T.MeshStandardMaterial({color:L(c),metalness:m,roughness:r,...o}),box=(w,h,d,m,x,y,z,p)=>{const b=new T.Mesh(new T.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.castShadow=b.receiveShadow=true;p.add(b);return b};
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const glowT=(()=>{const c=cv(128,128),x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.42)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new T.CanvasTexture(c)})();
+const spr=(c,s,p,o=1)=>{const m=new T.Sprite(new T.SpriteMaterial({map:glowT,color:c,opacity:o,...ADD}));m.scale.set(s,s,1);p.add(m);return m};
+const floor=(y,p,o)=>{const m=new T.Mesh(new T.PlaneGeometry(30,30),new T.ShadowMaterial({opacity:o}));m.rotation.x=-PI/2;m.position.y=y;m.receiveShadow=true;p.add(m)};
+// sparks: streaks with gravity
+class Sparks{constructor(p,n){this.n=n;this.i=0;this.p=new Float32Array(n*6);this.c=new Float32Array(n*6);this.s=Array.from({length:n},()=>({l:0,x:0,y:0,z:0,a:0,b:0,c:0}));const g=this.g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(this.p,3));g.setAttribute('color',new T.BufferAttribute(this.c,3));const m=new T.LineSegments(g,new T.LineBasicMaterial({vertexColors:true,toneMapped:false,...ADD}));m.frustumCulled=false;p.add(m)}
+ emit(v,n,k=1){for(;n-->0;){const s=this.s[this.i=(this.i+1)%this.n],a=Math.random()*PI*2,r=Math.random()*3.2*k;Object.assign(s,{l:.5+Math.random()*.9,x:v.x,y:v.y,z:v.z,a:Math.cos(a)*r,b:Math.sin(a)*r+1.6*k,c:(.6+Math.random()*3)*k})}}
+ up(t,G=7){this.s.forEach((s,i)=>{const o=i*6;if(s.l>0){s.l-=t;s.b-=G*t;s.x+=s.a*t;s.y+=s.b*t;s.z+=s.c*t;const k=.035;this.p.set([s.x,s.y,s.z,s.x-s.a*k,s.y-s.b*k,s.z-s.c*k],o);const h=Math.max(0,Math.min(1,s.l*1.6));this.c.set([1,.35+.6*h,.1+.55*h*h,h*.9,h*.3,0],o)}else{this.p.fill(0,o,o+6);this.c.fill(0,o,o+6)}});this.g.attributes.position.needsUpdate=this.g.attributes.color.needsUpdate=true}}
+
+// 0: the plate
+const PW=por?3.5:8.4,PH=por?3.9:3.9,CW=por?1024:1536,CH=Math.round(CW*PH/PW),pc=cv(CW,CH),px=pc.getContext('2d'),hc=cv(CW/2,CH/2|0),hx=hc.getContext('2d'),U=CW/PW;
+const clean=()=>{px.globalAlpha=1;const g=px.createLinearGradient(0,0,CW,CH);g.addColorStop(0,'#62686d');g.addColorStop(.5,'#474d52');g.addColorStop(1,'#5a6066');px.fillStyle=g;px.fillRect(0,0,CW,CH);for(let i=0;i<2600;i++){const v=Math.random()>.5?255:0;px.fillStyle=`rgba(${v},${v},${v},${Math.random()*.055})`;px.fillRect(Math.random()*CW-200,Math.random()*CH,150+Math.random()*500,1+Math.random()*1.5)}};clean();
+const pt=new T.CanvasTexture(pc),ht=new T.CanvasTexture(hc);pt.encoding=ht.encoding=T.sRGBEncoding;pt.anisotropy=8;
+const sh=new T.Shape(),r=.16,a=PW/2,b=PH/2;sh.moveTo(-a+r,-b);sh.lineTo(a-r,-b);sh.quadraticCurveTo(a,-b,a,-b+r);sh.lineTo(a,b-r);sh.quadraticCurveTo(a,b,a-r,b);sh.lineTo(-a+r,b);sh.quadraticCurveTo(-a,b,-a,b-r);sh.lineTo(-a,-b+r);sh.quadraticCurveTo(-a,-b,-a+r,-b);
+for(const[x,y]of[[1,1],[-1,1],[1,-1],[-1,-1]]){const h=new T.Path();h.absarc(x*(a-.3),y*(b-.3),.09,0,PI*2,true);sh.holes.push(h)}
+const pg=new T.ExtrudeGeometry(sh,{depth:.14,bevelSize:.025,bevelThickness:.025,bevelSegments:3,curveSegments:20});{const q=pg.attributes.position,u=pg.attributes.uv;for(let i=0;i<q.count;i++)u.setXY(i,q.getX(i)/PW+.5,q.getY(i)/PH+.5)}
+const plate=new T.Mesh(pg,[std('#fff',.82,.4,{map:pt,emissive:'#ffe2b0',emissiveMap:ht,emissiveIntensity:3.2,envMapIntensity:1.5}),std('#8a9096',.95,.25)]);plate.position.z=-.14;piv[0].add(plate);
+const arc=new T.PointLight('#ffb070',0,7,1.6);piv[0].add(arc);const tip=spr('#ffd9a8',1.3,piv[0],0),tip2=spr('#ffffff',.42,piv[0],0),spk=new Sparks(piv[0],por?420:700);tip.material.depthTest=tip2.material.depthTest=false;
+let hot=[],now=0,on=0,last=null,dirty=1;const BR=(por?.062:.085)*U;
+const dab=(x,y)=>{const g=px.createRadialGradient(x,y,BR*.6,x,y,BR*3.6);g.addColorStop(0,'rgba(110,58,18,.05)');g.addColorStop(.45,'rgba(50,60,130,.012)');g.addColorStop(1,'rgba(0,0,0,0)');px.fillStyle=g;px.fillRect(x-BR*4,y-BR*4,BR*8,BR*8);
+ const h=px.createRadialGradient(x-BR*.3,y-BR*.4,0,x,y,BR);h.addColorStop(0,'#f4f6f7');h.addColorStop(.5,'#b4babe');h.addColorStop(.86,'#666c70');h.addColorStop(1,'#1b1d1f');px.fillStyle=h;px.beginPath();px.arc(x,y,BR,0,7);px.fill();hot.push([x/2,y/2,now]);if(hot.length>650)hot.shift();dirty=1};
+const weld=(x,y,start)=>{if(start||!last){last=[x,y];dab(x,y)}const s=BR*.42;let d=Math.hypot(x-last[0],y-last[1]);while(d>s){last[0]+=(x-last[0])*s/d;last[1]+=(y-last[1])*s/d;dab(...last);d=Math.hypot(x-last[0],y-last[1])}
+ const v=V(x/U-PW/2,PH/2-y/U,.06);tip.position.copy(v);tip2.position.copy(v);arc.position.set(v.x,v.y,.7);on=.12;return v};
+const el=(cx,cy,rx,ry,a0,a1)=>Array.from({length:41},(_,i)=>{const t=(a0+(a1-a0)*i/40)*PI/180;return[cx+Math.cos(t)*rx,cy+Math.sin(t)*ry]});
+const DG=[[[[.2,.2],[.55,0],[.55,1]]],[[...el(.5,.3,.36,.3,0,-360),[.86,.45],[.8,.68],[.68,.86],[.5,1]]],[[[.82,0],[.24,0],[.17,.46],...el(.48,.68,.37,.32,-140,150)]],[el(.5,.5,.37,.5,-90,270)]];
+const GL={H:[[[.1,0],[.1,1]],[[.9,0],[.9,1]],[[.1,.5],[.9,.5]]],E:[[[.85,0],[.12,0],[.12,1],[.85,1]],[[.12,.5],[.7,.5]]],J:[[[.8,0],[.8,.66],...el(.46,.66,.34,.34,0,170)]],M:[[[.04,1],[.1,0],[.5,.62],[.9,0],[.96,1]]],A:[[[.04,1],[.5,0],[.96,1]],[[.22,.64],[.78,.64]]],R:[[[.12,1],[.12,0],...el(.5,.27,.36,.27,-90,90),[.12,.54]],[[.46,.54],[.9,1]]],I:[[[.5,0],[.5,1]]]};
+const HI=location.hash.toLowerCase()=='#maria'&&!RM;let auto=[],hello=HI?1:0,hold=0,fz=0,fd=0,ft=null;
+const write=(t,cy,lh)=>{const n=t.length,adv=CW*(por?.165:.115),lw=adv*.7,x0=(CW-adv*(n-1)-lw)/2,y0=CH*cy-lh/2;[...t].forEach((c,i)=>GL[c].forEach(s=>s.forEach((q,k)=>auto.push([x0+adv*i+lw*q[0],y0+lh*q[1],!k]))))};
+const flip=f=>{if(fz)return;fz=1;fd=0;ft=f};
+const fill=()=>{const dw=CW*(por?.21:.17),dh=CH*(por?.36:.62),x0=(CW-dw*4)/2,y0=(CH-dh)/2;DG.forEach((d,i)=>d.forEach(s=>s.forEach((q,k)=>auto.push([x0+dw*(i+q[0]),y0+dh*q[1],!k]))))};if(HI){write('HEJ',.29,CH*(por?.25:.32));write('MARIA',.71,CH*(por?.25:.32));$('ti').children[0].style.opacity=0}else fill();
+let pen=null;const autoStep=t=>{let run=CW*(RM?99:.62)*t;while(run>0&&auto.length){const[x,y,s]=auto[0];if(s||!pen){weld(x,y,1);pen=[x,y];auto.shift();continue}const d=Math.hypot(x-pen[0],y-pen[1]);if(d<=run){pen=[x,y];run-=d;auto.shift()}else{pen=[pen[0]+(x-pen[0])*run/d,pen[1]+(y-pen[1])*run/d];run=0}weld(...pen)}if(!auto.length){last=pen=null;if(hello){hello=0;hold=2.2}}};
+const ray=new T.Raycaster(),hit=e=>{ray.setFromCamera({x:e.clientX/innerWidth*2-1,y:1-e.clientY/innerHeight*2},cam);const h=ray.intersectObject(plate)[0];return h&&h.uv&&h.face.normal.z>.5?[h.uv.x*CW,(1-h.uv.y)*CH]:null};
+let dn=0;$('pad').addEventListener('pointerdown',e=>{dn=1;$('pad').setPointerCapture(e.pointerId);if(fz)return;$('ti').children[0].style.opacity=1;hold=0;hello=0;if(auto.length)autoAll();snd();const q=hit(e);last=null;if(q)spk.emit(weld(...q,1),22)});
+const autoAll=()=>{while(auto.length)autoStep(1)};
+$('pad').addEventListener('pointermove',e=>{if(!dn)return;for(const c of e.getCoalescedEvents?.()||[e]){const q=hit(c);if(q)weld(...q);else last=null}});
+for(const k of['pointerup','pointercancel'])$('pad').addEventListener(k,()=>{dn=0;last=null});
+$('ny').onclick=()=>{auto=[];last=pen=null;hold=0;hello=0;$('ti').children[0].style.opacity=1;flip()};
+// welding sound, only while a person welds
+let ac,gn,mute=0;const snd=()=>{if(ac||mute)return void ac?.resume();try{ac=new(window.AudioContext||webkitAudioContext)();const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let c=0;for(let i=0;i<n;i++){if(Math.random()<.0035)c=1;c*=.9965;d[i]=(Math.random()*2-1)*(.16+c*.9)+Math.sin(i/ac.sampleRate*2*PI*100)*.12}const s=ac.createBufferSource(),f=ac.createBiquadFilter(),l=ac.createBiquadFilter();s.buffer=b;s.loop=true;f.type='highpass';f.frequency.value=380;l.type='lowpass';l.frequency.value=6800;gn=ac.createGain();gn.gain.value=0;s.connect(f).connect(l).connect(gn).connect(ac.destination);s.start()}catch{}};
+$('lj').onclick=()=>{mute=mute?0:1;$('lj').textContent=mute?'Ljud av':'Ljud på';$('lj').setAttribute('aria-pressed',!mute)};
+
+// 1: frame that assembles itself
+const IS=(h,w=.62*h,t=.13*h)=>{const s=new T.Shape(),W=w/2,H=h/2,k=t*.35;[[-W,-H],[W,-H],[W,-H+t],[k,-H+t],[k,H-t],[W,H-t],[W,H],[-W,H],[-W,H-t],[-k,H-t],[-k,-H+t],[-W,-H+t]].forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));return s};
+const red=std('#d62c10',.12,.42,{envMapIntensity:.75}),parts=[],ib=(x,y,z,l,ax,h=.36)=>{const g=new T.ExtrudeGeometry(IS(h),{depth:l,bevelEnabled:false});g.translate(0,0,-l/2);const m=new T.Mesh(g,red);if(ax=='x')m.rotation.y=PI/2;if(ax=='y'){m.rotation.x=PI/2}m.castShadow=m.receiveShadow=true;m.position.set(x,y,z);piv[1].add(m);const f=ax=='y'?V(0,8,0):ax=='x'?V((Math.random()-.5)*4,7,8):V(9*(x<0?-1:1),4,0);parts.push({m,h:V(x,y,z),f,d:parts.length*.045})};
+const X=1.7,Z=1.15;for(const x of[-X,0,X])for(const z of[-Z,Z])ib(x,0,z,4.2,'y');for(const y of[-.35,2.0]){for(const z of[-Z,Z])ib(0,y,z,X*2+.5,'x');for(const x of[-X,0,X])ib(x,y,0,Z*2-.3,'z',.3)}
+{const l=Math.hypot(X,2.0);for(const s of[1,-1]){const m=new T.Mesh(new T.CylinderGeometry(.045,.045,l+.4,12),red);m.rotation.z=s*Math.atan2(X,2.0);m.castShadow=true;piv[1].add(m);parts.push({m,h:V(-X/2,.85,Z),f:V(-6*s,0,7),d:1})}}floor(-2.1,piv[1],.32);
+// 2: stair railing
+const iron=std('#08090a',.75,.3,{envMapIntensity:1.5}),wood=std('#15181a',.5,.45),N=24,TU=PI*2*1.35,H=4.5,rad=1.45,P=i=>i/N*TU;
+{const G=piv[2],pole=new T.Mesh(new T.CylinderGeometry(.09,.09,H+1.1,24),iron);pole.position.y=.45;pole.castShadow=true;G.add(pole);const ball=new T.Mesh(new T.SphereGeometry(.17,24,18),iron);ball.position.y=H/2+1.02;G.add(ball);
+ const w=new T.Shape(),sw=TU/N*1.12;w.moveTo(.08,0);w.absarc(0,0,rad+.08,-sw/2,sw/2,false);w.lineTo(.08,.02);const tg=new T.ExtrudeGeometry(w,{depth:.06,bevelEnabled:false,curveSegments:8}),bg=new T.CylinderGeometry(.021,.021,1,8),kg=new T.SphereGeometry(.045,10,8),cg=new T.TorusGeometry(.095,.016,8,22,PI*1.55);
+ for(let i=0;i<N;i++){const y=-H/2+H*i/N,m=new T.Mesh(tg,wood);m.rotation.set(-PI/2,0,P(i));m.position.y=y;m.castShadow=m.receiveShadow=true;G.add(m);
+  for(const f of[-.33,0,.33]){const t=P(i+f),b=new T.Mesh(bg,iron),yy=y+.5+H/N*f;b.position.set(Math.cos(t)*rad,yy,-Math.sin(t)*rad);b.castShadow=true;G.add(b);if(!f){for(const s of[-1,1]){const c=new T.Mesh(cg,iron);c.position.set(Math.cos(t+s*.062)*rad,yy+s*.11,-Math.sin(t+s*.062)*rad);c.rotation.set(0,t+PI/2,s>0?.4:.4+PI);G.add(c)}}else{const k=new T.Mesh(kg,iron);k.position.set(b.position.x,yy,b.position.z);G.add(k)}}}
+ const hp=o=>{const q=[];for(let i=0;i<=120;i++){const f=-.4+(N-.2)*i/120,t=P(f);q.push(V(Math.cos(t)*rad,-H/2+H*f/N+o,-Math.sin(t)*rad))}return new T.CatmullRomCurve3(q)};for(const[o,r]of[[1.02,.05],[.86,.018],[.13,.018]]){const m=new T.Mesh(new T.TubeGeometry(hp(o),220,r,10),iron);m.castShadow=true;G.add(m)}
+ floor(-H/2-.12,G,.28)}
+// 3: glass wall
+const G3=new T.Group();piv[3].add(G3);const blk=std('#07080a',.6,.38),pane=new T.MeshStandardMaterial({color:'#ffffff',metalness:0,roughness:.03,transparent:true,opacity:.13,envMapIntensity:2.2,depthWrite:false}),brs=std('#d8b27a',1,.25),FL=-1.45;let lv=[],open=0,want=0;
+const room=(()=>{const c=cv(256,256),x=c.getContext('2d'),g=x.createRadialGradient(128,95,6,128,120,185);g.addColorStop(0,'#fff0c2');g.addColorStop(.3,'#ffb648');g.addColorStop(.7,'#f2661c');g.addColorStop(1,'#a82a10');x.fillStyle=g;x.fillRect(0,0,256,256);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return new T.MeshBasicMaterial({map:t,toneMapped:false})})();
+const lamp=new T.PointLight('#ffc27a',9,9,1.8);
+glass=()=>{G3.traverse(o=>o.geometry?.dispose());G3.clear();lv=[];const w=S.w,h=S.h,t=.055,nc=Math.max(4,Math.round(w/.46/2)*2),nr=Math.max(3,Math.round(h/.6)),cw=w/nc,k=[2,4].reduce((q,v)=>Math.abs(v*cw-1.6)<Math.abs(q*cw-1.6)?v:q),dw=k*cw/2,y0=FL;
+ const grid=(p,x0,c,W)=>{const g=new T.Mesh(new T.PlaneGeometry(W,h),pane);g.position.set(x0+W/2,h/2,0);p.add(g);for(let i=0;i<=c;i++){const e=i==0||i==c;box(e?t:t*.5,h,e?.07:.045,blk,x0+W*i/c,h/2,0,p)}for(let j=0;j<=nr;j++){const e=j==0||j==nr;box(W,e?t:t*.5,e?.07:.045,blk,x0+W/2,h*j/nr,0,p)}};
+ const base=new T.Group();base.position.y=y0;G3.add(base);const sw=w/2-dw,sc=(nc-k)/2;if(sc>0){grid(base,-w/2,sc,sw);grid(base,dw,sc,sw)}
+ for(const s of[-1,1]){const l=new T.Group();l.position.x=s*dw;grid(l,s<0?0:-dw,k/2,dw);box(.03,.42,.03,brs,-s*(dw-.075),1.05,.075,l);l.userData.s=s;base.add(l);lv.push(l)}
+ box(w+.12,.08,.12,blk,0,h+.03,0,base);
+ const bk=new T.Mesh(new T.PlaneGeometry(w+.1,h+.02),room);bk.position.set(0,h/2,-2.1);base.add(bk);const fl=new T.Mesh(new T.PlaneGeometry(w+.1,2.1),std('#8a3f1c',0,.5));fl.rotation.x=-PI/2;fl.position.set(0,.004,-1.05);fl.receiveShadow=true;base.add(fl);
+ const dk=std('#120c0a',.2,.6);box(1.35,.05,.62,dk,0,.74,-1.2,base);for(const x of[-.6,.6])box(.05,.74,.5,dk,x,.37,-1.2,base);for(const s of[-1,1]){box(.4,.04,.4,dk,s*.95,.45,-1.2,base);box(.04,.5,.4,dk,s*1.14,.7,-1.2,base);for(const z of[-1.38,-1.02])for(const x of[.78,1.12])box(.03,.45,.03,dk,s*x,.22,z,base)}
+ const sd=new T.Mesh(new T.SphereGeometry(.26,28,14,0,PI*2,0,PI/2),std('#0a0a0a',.3,.5,{side:2}));sd.position.set(0,1.5,-1.2);base.add(sd);box(.012,h-1.76,.012,dk,0,(h+1.76)/2,-1.2,base);const bu=new T.Mesh(new T.SphereGeometry(.09,16,12),new T.MeshBasicMaterial({color:'#fff6da',toneMapped:false}));bu.position.set(0,1.5,-1.2);base.add(bu);spr('#ffc163',1.7,base,.75).position.set(0,1.46,-1.1);lamp.position.set(0,1.42,-1.2);base.add(lamp);
+ const sp=new T.Mesh(new T.PlaneGeometry(w*1.7,3.6),new T.MeshBasicMaterial({map:glowT,color:'#ff9a3c',opacity:.5,...ADD}));sp.rotation.x=-PI/2;sp.position.set(0,.002,1.1);base.add(sp);$('op').textContent=want?'Stäng':'Öppna'};glass();
+$('op').onclick=()=>{want=want?0:1;$('op').textContent=want?'Stäng':'Öppna'};
+// 4: fire bowl
+const fire=[],emb=new Sparks(piv[4],140),fl=new T.PointLight('#ff7a2a',12,10,1.7);{const G=piv[4],m=std('#24211f',.9,.42,{side:2,envMapIntensity:.8}),q=[];for(let i=0;i<=24;i++){const t=i/24*PI*.36;q.push(new T.Vector2(Math.sin(t)*2.0+.01,-Math.cos(t)*2.0+2.0-.9))}for(let i=24;i>=0;i--){const t=i/24*PI*.36;q.push(new T.Vector2(Math.sin(t)*1.94+.001,-Math.cos(t)*1.94+2-.9))}const bw=new T.Mesh(new T.LatheGeometry(q,80),m);G.add(bw);const rim=new T.Mesh(new T.TorusGeometry(1.79,.045,12,90),m);rim.rotation.x=PI/2;rim.position.y=.235;G.add(rim);
+ for(let i=0;i<3;i++){const t=i/3*PI*2+.5,l=new T.Mesh(new T.CylinderGeometry(.045,.035,1.5,12),m);l.position.set(Math.cos(t)*1.25,-1.15,Math.sin(t)*1.25);l.rotation.set(-Math.sin(t)*.22,0,Math.cos(t)*.22);G.add(l)}
+ for(let i=0;i<7;i++){const t=i*PI/3.5,l=new T.Mesh(new T.CylinderGeometry(.11,.13,1.5,10),std('#2b160d',0,.95,{emissive:L('#ff6a00'),emissiveIntensity:.22}));l.position.set(Math.cos(t)*.38,-.12+(i%2)*.14,Math.sin(t)*.38);l.rotation.set(1.15,0,0);l.rotation.order='YXZ';l.rotation.y=-t+PI/2;G.add(l)}
+ for(let i=0;i<64;i++){const s=spr('#ff8a2a',1,G,0);s.userData={t:Math.random(),v:.55+Math.random()*.5,a:Math.random()*7,r:Math.sqrt(Math.random())*.85};fire.push(s)}fl.position.y=.9;G.add(fl);const gl=spr('#ff5a14',7.5,G,.34);gl.position.set(0,.6,-1)}
+const fire0=t=>{for(const s of fire){const u=s.userData;u.t+=t*u.v;if(u.t>1){u.t%=1;u.a=Math.random()*7;u.r=Math.sqrt(Math.random())*.85}const k=u.t,q=u.r*(1-k*.75);s.position.set(Math.cos(u.a+k)*q+Math.sin(now*3+u.a)*.12*k,-.1+k*(2.35-u.r*.9),Math.sin(u.a+k)*q);const z=(1.25-k*.95)*(.75+.25*Math.sin(now*9+u.a*5));s.scale.set(z*.72,z*1.25,1);s.material.opacity=Math.min(1,k*7)*(1-k)*.4;s.material.color.setRGB(1,.72-k*.55,.26-k*.25)}};
+
+const FIT=[[PW+.2,por?4.1:5.5,0],[por?5.5:4.8,por?5.6:5.2,.1],[3.4,por?6.4:5.6,.35],[0,3,0],[4.2,por?4.3:3.7,.25]],ROT=[[-.05,-.1],[.24,.62],[.2,0],[.07,-.32],[.36,.4]],pos=i=>{const[w,h]=i==3?[S.w+.7,Math.max(2.9,S.h+.5)]:FIT[i],f=.3153;return Math.max(h/(2*f*(por?.5:.6)),w/(2*f*cam.aspect*.97))};
+const size=()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
+const spin=[0,0,0,0,0],vel=[0,0,0,0,0],act=[1,0,0,0,0];let mx=0,my=0,sx=0,sy=0,dg=null;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;if(dg!=null){const d=(e.clientX-dg)/innerWidth;vel[cur]=d*(cur==3?1.2:3.4)*20;dg=e.clientX}},{passive:true});
+document.querySelector('main').addEventListener('pointerdown',e=>{if(cur&&!e.target.closest('button,input,a,.sl'))dg=e.clientX});for(const k of['pointerup','pointercancel'])addEventListener(k,()=>dg=null);
+const ez=t=>1-Math.pow(1-Math.max(0,Math.min(1,t)),4);let pt0=0,wait=.5;
+const tick=ms=>{requestAnimationFrame(tick);const t=Math.min(.05,(ms-pt0)/1000||0);pt0=ms;if(document.hidden)return;now+=t;const i=Math.floor(pr),f=pr-i,e=f*f*(3-2*f),j=Math.min(4,i+1);
+ sx+=(mx-sx)*.06;sy+=(my-sy)*.06;const z=pos(i)+(pos(j)-pos(i))*e,cy=-GAP*pr;cam.position.set(0,cy,z);
+ for(let k=0;k<5;k++){const vis=Math.abs(k-pr)<.98;st[k].visible=vis;act[k]+=((Math.abs(k-pr)<.5?1:0)-act[k])*Math.min(1,t*(RM?99:k==1?1.05:2.5));if(!vis){if(k==1)act[k]=0;continue}
+  vel[k]*=Math.pow(.04,t);if(k==2&&!RM&&dg==null)spin[k]+=t*.35;spin[k]+=vel[k]*t;if(k==3)spin[k]=Math.max(-.75,Math.min(1,spin[k]));if(k==0)spin[k]=0;
+  piv[k].position.y=-(k==0?0:FIT[k][2])-(k==0?pos(0)*(por?.008:.05):pos(k)*(por?(k==3?.02:-.008):.05));piv[k].rotation.set(ROT[k][0]+sy*.05,ROT[k][1]+spin[k]+sx*(k==0?.1:.14)+(k==0&&fz?PI*2*(fd*fd*(3-2*fd)):0)+(k==1&&!RM?Math.sin(now*.3)*.12:0),0)}
+ cam.lookAt(0,cy,0);sun.position.set(-5,cy+9,8);sun.target.position.set(0,cy,0);sun.intensity=[1,2.4,2.3,.8,.5][cur];
+ if(st[0].visible){if(wait>0)wait-=t;else if(auto.length&&pr<.3&&!fz)autoStep(t);if(hold>0&&(hold-=t)<=0)flip(()=>{fill();$('ti').children[0].style.opacity=1});if(fz){const o=fd;fd=Math.min(1,fd+t*(RM?99:1.15));if(o<.25&&fd>=.25){hot=[];clean();dirty=1}if(fd==1){fz=0;ft?.();ft=null}}on-=t;const w=on>0;if(w){if(Math.random()<.95)spk.emit(tip.position,por?6:9);dirty=dirty}const fk=w?.75+Math.random()*.5:0;arc.intensity=fk*7;if(gn)gn.gain.setTargetAtTime(w&&dn&&!mute?.3:0,ac.currentTime,w&&dn?.012:.05);tip.material.opacity=fk*.85;tip2.material.opacity=w?1:0;spk.up(t);
+  if(dirty){pt.needsUpdate=true;dirty=0}while(hot.length&&now-hot[0][2]>5)hot.shift();hx.globalCompositeOperation='source-over';hx.fillStyle='#000';hx.fillRect(0,0,hc.width,hc.height);
+  if(hot.length||hx.w){hx.w=hot.length;const B=BR/2;hx.globalCompositeOperation='lighter';for(let q=0;q<hot.length;q+=3){const[x,y,a]=hot[q],u=(now-a)/5,o=Math.pow(1-u,2);hx.fillStyle=`rgba(255,${70+60*o|0},12,${o*.055})`;hx.beginPath();hx.arc(x,y,B*2.3,0,7);hx.fill()}hx.globalCompositeOperation='source-over';for(const[x,y,a]of hot){const u=Math.min(1,(now-a)/5);hx.fillStyle=u<.12?`rgb(255,${250-u*500|0},${225-u*1300|0})`:`rgba(255,${205*Math.pow(1-u,1.25)|0},${40*(1-u)*(1-u)|0},${Math.pow(1-u,1.3)})`;hx.beginPath();hx.arc(x,y,B*.93,0,7);hx.fill()}ht.needsUpdate=true}}
+ if(st[1].visible)for(const p of parts){const q=ez(act[1]*2.1-p.d);p.m.position.copy(p.h).addScaledVector(p.f,1-q);p.m.visible=q>.01}
+ if(st[3].visible){open+=((want||(!RM&&act[3]<.02)?1:0)*want-open)*Math.min(1,t*3.5);for(const l of lv)l.rotation.y=-l.userData.s*open*1.25*-1}
+ if(st[4].visible){if(!RM||!fire[0].userData.k){fire0(RM?.6:t);fire[0].userData.k=1}fl.intensity=10+Math.sin(now*11)*1.6+Math.sin(now*23)*1.2;if(!RM&&Math.random()<.3)emb.emit(V((Math.random()-.5)*.9,.4,(Math.random()-.5)*.6),1,.34);emb.up(t,-.9)}
+ R.render(sc,cam)};requestAnimationFrame(tick)}
+}
+boot();
+</script></body></html>
